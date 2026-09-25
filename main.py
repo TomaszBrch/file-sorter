@@ -2,7 +2,7 @@ import shutil
 from pathlib import Path
 
 #extensions: dict[str,list[str]] = {"Images": [".jpg", ".gif", ".png"], "Documents": [".pdf"]}
-from config import load_or_create_config
+from .config import load_or_create_config
 
 
 def set_up_directory(directory: Path, extensions: dict[str,list[str]]) -> None:
