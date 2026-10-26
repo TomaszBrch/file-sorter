@@ -33,13 +33,13 @@ def organize_directory(directory:Path) -> None:
 if __name__ == "__main__":
     print("This is a file sorting script")
     home_dir: Path = Path.home()
-    downloads: Path = home_dir / "Desktop" / "messy_directory"
+    directory: Path = home_dir / "Desktop" / "messy_directory"
 
     config_path:Path = Path("config.json")
 
     extensions: dict[str, list[str]] = load_or_create_config(config_path=config_path)
 
-    organize_directory(downloads)
+    organize_directory(directory)
 
 
 
