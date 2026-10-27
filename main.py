@@ -29,7 +29,7 @@ def organize_directory(directory:Path) -> None:
 if __name__ == "__main__":
     print("This is a file sorting script")
     home_dir: Path = Path.home()
-    downloads: Path = home_dir / "Downloads"
+    downloads: Path = home_dir / "Downloads" 
 
     config_path:Path = Path("config.json")
 
