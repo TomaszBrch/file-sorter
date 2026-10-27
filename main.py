@@ -1,21 +1,9 @@
 import shutil
 from pathlib import Path
 
-#extensions: dict[str,list[str]] = {"Images": [".jpg", ".gif", ".png"], "Documents": [".pdf"]}
 from config import load_or_create_config
 
 
-def set_up_directory(directory: Path, extensions: dict[str,list[str]]) -> None:
-
-    folders_to_ensure: list[str] = list[str](extensions.keys())
-
-    folders_to_ensure.append("Other")
-
-    for folder in folders_to_ensure:
-
-        target_path: Path = directory / folder
-
-        target_path.mkdir(parents=True, exist_ok=True)
 def get_category_for_extension(extension: str, extensions: dict[str,list[str]]) -> str:
 
     for key, value in extensions.items():
@@ -31,7 +19,11 @@ def organize_directory(directory:Path) -> None:
         if item.is_file():
             extension: str = item.suffix
             source: Path = directory / item.name
-            destination: Path = directory / get_category_for_extension(extension, extensions) / item.name
+
+            target_folder:Path = directory / get_category_for_extension(extension, extensions)
+            target_folder.mkdir(parents=True,exist_ok=True)
+
+            destination: Path = target_folder / item.name
             move_file(directory=source, destination_directory=destination)
             print("Item moved succesfully!")
 if __name__ == "__main__":
@@ -42,8 +34,6 @@ if __name__ == "__main__":
     config_path:Path = Path("config.json")
 
     extensions: dict[str, list[str]] = load_or_create_config(config_path=config_path)
-
-    set_up_directory(downloads, extensions)
 
     organize_directory(downloads)
 
