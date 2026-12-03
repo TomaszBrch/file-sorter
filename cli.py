@@ -29,7 +29,13 @@ def main() -> None:
         help="Directory to organize (default ~/Downloads)",
 
     )
+    _=sort_parser.add_argument(
+       "-d", "--dry-run",
+        action="store_true",
+        help="Preview changes without moving the files"
 
+    )
+    _=subparsers.add_parser("undo", help="Revert the most recent sort operation")
     _=args = parser.parse_args(namespace=CliArgs())
 
     if args.command == "sort":
@@ -38,9 +44,11 @@ def main() -> None:
         organize_directory(
             directory=args.target,
             extensions=config,
-            dry_run=False,
+            dry_run=args.dry_run,
 
         )
+    elif args.command == "undo":
+        print("Undoing...")
 
 if __name__ == "__main__":
     main()
