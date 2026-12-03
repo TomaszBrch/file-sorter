@@ -1,3 +1,4 @@
+import json
 import shutil
 from pathlib import Path
 
@@ -15,6 +16,8 @@ def move_file(directory:Path, destination_directory:Path) -> None:
 def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: bool = False,) -> None:
     for item in directory.iterdir():
         if item.is_file():
+
+            moves: list[dict[str,str]] = []
             extension: str = item.suffix.lower()
             
             category = get_category_for_extension(extension, extensions)
@@ -30,7 +33,11 @@ def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: 
             else:
                 destination: Path = target_folder / item.name
                 move_file(directory=source, destination_directory=destination)
+                moves.append({"source":str(item), "destination":str(destination)})
                 print(f"Moved: {item.name} -> {category}/{item.name} ")
+            if not dry_run and moves:
+                with open("SORT_HISTORY") as f:
+                    json.dump(moves, f, indent=4)
 
 
 
