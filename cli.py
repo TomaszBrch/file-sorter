@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 
 from config import load_or_create_config
-from organizer import organize_directory
+from organizer import organize_directory, undo_lastest_sort
 
 
 class CliArgs(argparse.Namespace):
@@ -49,6 +49,8 @@ def main() -> None:
         )
     elif args.command == "undo":
         print("Undoing...")
+        undo_lastest_sort()
+
 
 if __name__ == "__main__":
     main()
