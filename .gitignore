@@ -14,3 +14,4 @@ config*
 SORT_HISTORY.json
 testing_script.sh
 .gitignore
+last.run.json
