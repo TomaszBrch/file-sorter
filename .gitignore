@@ -11,3 +11,6 @@ Thumbs.db
 .vscode/
 .idea/
 config*
+SORT_HISTORY.json
+testing_script.sh
+.gitignore
