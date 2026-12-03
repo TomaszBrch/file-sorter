@@ -14,10 +14,12 @@ def move_file(directory:Path, destination_directory:Path) -> None:
     _ = shutil.move(src=directory, dst=destination_directory)
 
 def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: bool = False,) -> None:
+    
+    moves: list[dict[str,str]] = []
     for item in directory.iterdir():
         if item.is_file():
 
-            moves: list[dict[str,str]] = []
+            
             extension: str = item.suffix.lower()
             
             category = get_category_for_extension(extension, extensions)
@@ -35,9 +37,9 @@ def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: 
                 move_file(directory=source, destination_directory=destination)
                 moves.append({"source":str(item), "destination":str(destination)})
                 print(f"Moved: {item.name} -> {category}/{item.name} ")
-            if not dry_run and moves:
-                with open("SORT_HISTORY") as f:
-                    json.dump(moves, f, indent=4)
+        if not dry_run and moves:
+            with open("SORT_HISTORY.json", "w") as f:
+                json.dump(moves, f, indent=4)
 
 
 
