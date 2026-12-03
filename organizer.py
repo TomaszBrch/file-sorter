@@ -2,6 +2,7 @@ import json
 import shutil
 from pathlib import Path
 
+HISTORY_FILE = Path("last_run.json")
 
 def get_category_for_extension(extension: str, extensions: dict[str,list[str]]) -> str:
 
@@ -38,8 +39,39 @@ def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: 
                 moves.append({"source":str(item), "destination":str(destination)})
                 print(f"Moved: {item.name} -> {category}/{item.name} ")
         if not dry_run and moves:
-            with open("SORT_HISTORY.json", "w") as f:
+            with HISTORY_FILE.open("w") as f:
                 json.dump(moves, f, indent=4)
+def undo_lastest_sort(history_path:Path = HISTORY_FILE):
+    if not history_path.exists():
+        print("Nothing to undo.")
+        return
+    with history_path.open("r") as f:
+        last_run = json.load(f)  # pyright: ignore[reportAny]
+
+    if not isinstance(last_run, list):
+        print("Error: History file is corrupted")
+        return
+        
+    for move in reversed(last_run):  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
+        dst = Path(move["destination"])  # pyright: ignore[reportUnknownArgumentType]
+        src: Path = Path(move["source"])  # pyright: ignore[reportUnknownArgumentType]
+        
+        if dst.exists():
+            move_file(dst,src)
+
+        print(f"Restored {dst.name}")
+
+        if dst.parent.exists() and not any(dst.parent.iterdir()):
+            dst.parent.rmdir()
+            
+    history_path.unlink()
+
+
+
+
+
+
+
 
 
 
