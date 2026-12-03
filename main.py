@@ -14,10 +14,10 @@ def move_file(directory:Path, destination_directory:Path) -> None:
 
     _ = shutil.move(src=directory, dst=destination_directory)
 
-def organize_directory(directory:Path) -> None:
+def organize_directory(directory:Path, extensions:dict[str,list[str]]) -> None:
     for item in directory.iterdir():
         if item.is_file():
-            extension: str = item.suffix
+            extension: str = item.suffix.lower()
             source: Path = directory / item.name
 
             target_folder:Path = directory / get_category_for_extension(extension, extensions)
@@ -35,7 +35,7 @@ if __name__ == "__main__":
 
     extensions: dict[str, list[str]] = load_or_create_config(config_path=config_path)
 
-    organize_directory(downloads)
+    organize_directory(downloads,extensions)
 
 
 
