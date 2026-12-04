@@ -27,9 +27,6 @@ def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: 
             
             source: Path = directory / item.name
 
-            # target_folder:Path = directory / category
-            # target_folder.mkdir(parents=True,exist_ok=True)
-
             if dry_run:
                 print(f"[DRY RUN] would move: {item.name} -> {category}/{item.name}")
                 

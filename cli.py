@@ -48,7 +48,6 @@ def main() -> None:
 
         )
     elif args.command == "undo":
-        print("Undoing...")
         undo_lastest_sort()
 
 
