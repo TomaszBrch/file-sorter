@@ -27,17 +27,21 @@ def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: 
             
             source: Path = directory / item.name
 
-            target_folder:Path = directory / category
-            target_folder.mkdir(parents=True,exist_ok=True)
+            # target_folder:Path = directory / category
+            # target_folder.mkdir(parents=True,exist_ok=True)
 
             if dry_run:
                 print(f"[DRY RUN] would move: {item.name} -> {category}/{item.name}")
                 
             else:
+                target_folder:Path = directory / category
+                target_folder.mkdir(parents=True,exist_ok=True)
+                
                 destination: Path = target_folder / item.name
                 move_file(directory=source, destination_directory=destination)
                 moves.append({"source":str(item), "destination":str(destination)})
                 print(f"Moved: {item.name} -> {category}/{item.name} ")
+                
         if not dry_run and moves:
             with HISTORY_FILE.open("w") as f:
                 json.dump(moves, f, indent=4)
