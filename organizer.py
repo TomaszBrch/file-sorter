@@ -53,7 +53,10 @@ def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: 
                 target_folder:Path = directory / category
                 target_folder.mkdir(parents=True,exist_ok=True)
                 
-                destination: Path = target_folder / item.name
+                # destination: Path = target_folder / item.name
+
+                destination : Path = get_unique_path(destination=target_folder / item.name)
+
                 move_file(directory=source, destination_directory=destination)
                 moves.append({"source":str(item), "destination":str(destination)})
                 print(f"Moved: {item.name} -> {category}/{item.name} ")
