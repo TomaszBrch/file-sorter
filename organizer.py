@@ -14,6 +14,25 @@ def move_file(directory:Path, destination_directory:Path) -> None:
 
     _ = shutil.move(src=directory, dst=destination_directory)
 
+def get_unique_path(destination: Path, )-> Path:
+    if not destination.exists():
+        return destination
+    
+
+    parent : Path = destination.parent
+
+    stem: str = destination.stem
+
+    suffix : str = destination.suffix.lower()
+
+    counter : int = 1
+
+    while destination.exists():
+        destination = parent / f"{stem} ({counter}){suffix}"
+        counter += 1
+        
+    return destination
+
 def organize_directory(directory:Path, extensions:dict[str,list[str]], dry_run: bool = False,) -> None:
     
     moves: list[dict[str,str]] = []
@@ -66,6 +85,9 @@ def undo_lastest_sort(history_path:Path = HISTORY_FILE):
             dst.parent.rmdir()
             
     history_path.unlink()
+
+
+
 
 
 
