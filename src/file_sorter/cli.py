@@ -1,8 +1,8 @@
 import argparse
 from pathlib import Path
 
-from config import load_or_create_config
-from organizer import organize_directory, undo_lastest_sort
+from .config import load_or_create_config
+from .organizer import organize_directory, undo_lastest_sort
 
 
 class CliArgs(argparse.Namespace):
