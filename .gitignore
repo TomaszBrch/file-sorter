@@ -16,3 +16,4 @@ testing_script.sh
 .gitignore
 last_run.json
 test.py
+*.egg-info/
